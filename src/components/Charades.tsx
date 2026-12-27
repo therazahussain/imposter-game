@@ -10,6 +10,7 @@ import { Header } from "./Header";
 import { Stage } from "./Stage";
 import { Scores, TeamSetup, Turn } from "./Teams";
 
+
 const KEY = "charades-v1";
 const SENS = { easy: ["Easy", "small nod", 25], normal: ["Normal", "medium nod", 35], strict: ["Strict", "big nod", 45] } as const;
 const PRESETS = [30, 60, 90, 120, 180];
