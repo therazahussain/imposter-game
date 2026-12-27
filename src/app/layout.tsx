@@ -6,8 +6,8 @@ const display = Bricolage_Grotesque({ variable: "--font-display", subsets: ["lat
 const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Guess the Imposter",
-  description: "A pass-and-play party game for 3 to 12 players on one device.",
+  title: "Game Night",
+  description: "Party games to play together on one phone.",
 };
 export const viewport: Viewport = { themeColor: "#1b1145" };
 

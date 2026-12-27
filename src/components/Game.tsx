@@ -3,10 +3,10 @@
 import { motion, MotionConfig } from "motion/react";
 import { useEffect, useState } from "react";
 import { fresh, type State } from "@/lib/game";
-import { setMuted } from "@/lib/fx";
 import { Backdrop } from "./art";
 import { Discuss } from "./Discuss";
 import { Final } from "./Final";
+import { Header } from "./Header";
 import { Result } from "./Result";
 import { Reveal } from "./Reveal";
 import { Setup } from "./Setup";
@@ -31,13 +31,10 @@ function load(): State {
 
 export function Game() {
   const [s, setS] = useState<State | null>(null);
-  const [mute, setMute] = useState(false);
 
   useEffect(() => {
     setS(load()); // eslint-disable-line react-hooks/set-state-in-effect -- localStorage only exists in the browser
-    try { setMute(localStorage.getItem(`${KEY}-mute`) === "1"); } catch {}
   }, []);
-  useEffect(() => { setMuted(mute); }, [mute]);
   useEffect(() => {
     if (s) try { localStorage.setItem(KEY, JSON.stringify(s)); } catch {}
   }, [s]);
@@ -51,13 +48,7 @@ export function Game() {
     <MotionConfig reducedMotion="user">
       <Backdrop />
       <main>
-        <header>
-          <h1>Guess the Imposter</h1>
-          <button className="x" aria-label={mute ? "Turn sound on" : "Turn sound off"}
-            onClick={() => { setMute(!mute); try { localStorage.setItem(`${KEY}-mute`, mute ? "0" : "1"); } catch {} }}>
-            {mute ? "🔇" : "🔊"}
-          </button>
-        </header>
+        <Header title="Guess the Imposter" />
         {s && Screen && (
           <motion.div key={view} className="screen" initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }}>
             <Screen s={s} set={setS} />

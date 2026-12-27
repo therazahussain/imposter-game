@@ -32,6 +32,8 @@ export const sfx = {
   peek: () => { tone(300, 0.18, { to: 720 }); buzz(20); },
   tick: () => tone(900, 0.04, { type: "square", vol: 0.05 }),
   stamp: () => { tone(160, 0.2, { type: "square", to: 60 }); buzz(40); },
+  ok: () => { tone(660, 0.1, { vol: 0.2 }); tone(990, 0.2, { at: 0.09, vol: 0.2 }); buzz(60); },
+  no: () => { tone(300, 0.22, { type: "sawtooth", vol: 0.08 }); tone(210, 0.25, { type: "sawtooth", at: 0.1, vol: 0.08 }); buzz([30, 40, 30]); },
   drum: () => tone(110, 0.09, { type: "sine", vol: 0.25, to: 70 }),
   win: () => { [523, 659, 784, 1047].forEach((f, i) => tone(f, 0.28, { at: i * 0.11 })); buzz([40, 60, 40]); },
   lose: () => { [330, 294, 247, 165].forEach((f, i) => tone(f, 0.35, { type: "sawtooth", at: i * 0.16, vol: 0.07 })); buzz(300); },
